@@ -30,7 +30,7 @@ jobs:
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v6
+      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
     - name: Select latest stable Xcode
       if: matrix.language == 'swift'
@@ -39,7 +39,7 @@ jobs:
         xcode-version: latest-stable
     
     - name: Initialize CodeQL
-      uses: github/codeql-action/init@main
+      uses: github/codeql-action/init@85fbd84f16fa50e45d9220231f4d97196476e3bf # main
       with:
         languages: ${{ matrix.language }}
         build-mode: ${{ matrix.build-mode }}
@@ -50,6 +50,6 @@ jobs:
         xcodebuild -project Echo.xcodeproj -scheme Echo -configuration Debug CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO | xcbeautify
 
     - name: Perform CodeQL Analysis
-      uses: github/codeql-action/analyze@main
+      uses: github/codeql-action/analyze@85fbd84f16fa50e45d9220231f4d97196476e3bf # main
       with:
         category: "/language:${{matrix.language}}"
